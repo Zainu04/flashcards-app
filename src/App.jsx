@@ -1,35 +1,34 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { flashcards } from "./data/flashcards";
+import CardSetInfo from "./components/CardSetInfo";
+import Flashcard from "./components/Flashcard";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [currentCardIndex, setCurrentCardIndex] = useState(0);
+  const [isFlipped, setIsFlipped] = useState(false);
+
+  const nextCard = () => {
+    const randomIndex = Math.floor(Math.random() * flashcards.length);
+    setCurrentCardIndex(randomIndex);
+    setIsFlipped(false);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="App">
+      <CardSetInfo
+        title="My Flashcards"
+        description="Practice random trivia questions with this set of flashcards."
+        total={flashcards.length}
+      />
+      <Flashcard
+        card={flashcards[currentCardIndex]}
+        isFlipped={isFlipped}
+        onFlip={() => setIsFlipped(!isFlipped)}
+      />
+      <button onClick={nextCard}>Next Card</button>
+    </div>
+  );
 }
 
-export default App
+export default App;
