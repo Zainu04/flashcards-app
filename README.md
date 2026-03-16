@@ -1,56 +1,61 @@
-# Web Development Project 2 - Flashcards App
+# Web Development Project 3 - Networking Fundamentals Flashcards
 
 Submitted by: **Zainab Akhtar**
 
-This web app: **A simple flashcards study tool that lets users view a set of questions and answers, flip each card to see the answer, and navigate to a random card to study in a randomized order.**
+This web app: **A study tool for networking fundamentals, helping users learn key networking concepts and protocols through interactive flashcards. Users can guess answers, get instant feedback, track their streaks, shuffle cards, and mark cards as mastered.**
 
-Time spent: **X hours spent in total**
+Time spent: **3 hours spent in total**
 
 ## Required Features
 
 The following **required** functionality is completed:
 
-- [x] **The app displays the title of the card set, a short description, and the total number of cards**
-  - [x] Title of card set is displayed 
-  - [x] A short description of the card set is displayed 
-  - [x] A list of card pairs is created
-  - [x] The total number of cards in the set is displayed 
-  - [x] Card set is represented as a list of card pairs (an array of dictionaries where each dictionary contains the question and answer)
-- [x] **A single card at a time is displayed**
-  - [x] Only one half of the information pair is displayed at a time
-- [x] **Clicking on the card flips the card over, showing the corresponding component of the information pair**
-  - [x] Clicking on a card flips it over, showing the back with corresponding information 
-  - [x] Clicking on a flipped card again flips it back, showing the front
-- [x] **Clicking on the next button displays a random new card**
+- [x] **The user can enter their guess into an input box *before* seeing the flipside of the card**
+  - Application features a clearly labeled input box with a submit button where users can type in a guess
+  - Clicking on the submit button with an **incorrect** answer shows visual feedback that it is wrong 
+  - Clicking on the submit button with a **correct** answer shows visual feedback that it is correct
+- [x] **The user can navigate through an ordered list of cards**
+  - A forward/next button displayed on the card navigates to the next card in a set sequence when clicked
+  - A previous/back button displayed on the card returns to the previous card in the set sequence when clicked
+  - Both the next and back buttons have visual indication when the user is at the beginning or end of the list (grayed out, disabled), preventing wrap-around navigation
 
-The following **optional** features are implemented:
+## Optional Features Implemented
 
-- [ ] Cards contain images in addition to or in place of text
-  - [ ] Some or all cards have images in place of or in addition to text
-- [ ] Cards have different visual styles such as color based on their category
-  - Example categories you can use:
-    - Difficulty: Easy/medium/hard
-    - Subject: Biology/Chemistry/Physics/Earth science
+- [x] Users can use a shuffle button to randomize the order of the cards
+  - Cards remain in the same sequence unless the shuffle button is clicked 
+  - Cards change to a random sequence once the shuffle button is clicked
+- [x] A user’s answer may be counted as correct even when it is slightly different from the target answer
+  - Case-insensitive, ignores extra whitespace and minor punctuation differences
+  - Partial matches are allowed for longer answers
+- [x] A counter displays the user’s current and longest streak of correct responses
+  - The current counter increments when a user guesses an answer correctly
+  - The current counter resets to 0 when a user guesses an answer incorrectly
+  - A separate counter tracks the longest streak
+- [x] A user can mark a card as mastered
+  - Mastered cards are removed from the pool of displayed cards and added to a mastered list
 
-The following **additional** features are implemented:
+## Additional Features
 
-* [ ] List anything else that you added to improve the site's functionality!
+- [x] Tech-inspired dark theme with neon glow on buttons and cards
+- [x] Animated card flipping with 3D perspective
+- [x] Responsive layout for mobile and desktop
+- [x] Shuffle, next, previous, and mastered buttons are styled and color-coded for clarity
 
 ## Video Walkthrough
 
-Here's a walkthrough of implemented required features:
+Here's a walkthrough of implemented user stories:
 
-<img src="./flashcards.gif" title="Video Walkthrough" width="600" alt="Video Walkthrough" />>
+<img src='src/assets/flashcard.gif' title='Video Walkthrough' width='' alt='Video Walkthrough' />
 
-GIF created with Kap (macOS)  
-
+GIF created with Kap (macOS)
 
 ## Notes
 
-Some challenges I encountered while building the app:  
-- Implementing a 3D flip that kept the back text readable  
-- Ensuring the front/back colors contrasted enough to be readable  
-- Randomizing cards without repeating the current card immediately  
+Challenges encountered while building the app:
+- Ensuring correct and partial matching for user input without being too strict
+- Managing state for multiple features (flip, streak, mastered, shuffle)
+- Styling buttons and flashcards to look techy and modern while keeping usability
+- Making the card flip animation smooth and readable for both front and back
 
 ## License
 
