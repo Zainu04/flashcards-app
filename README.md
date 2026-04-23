@@ -4,7 +4,7 @@ Submitted by: **Zainab Akhtar**
 
 This web app: **A study tool for networking fundamentals, helping users learn key networking concepts and protocols through interactive flashcards. Users can guess answers, get instant feedback, track their streaks, shuffle cards, and mark cards as mastered.**
 
-Time spent: **3 hours spent in total**
+Time spent: **15 hours spent in total**
 
 ## Required Features
 
